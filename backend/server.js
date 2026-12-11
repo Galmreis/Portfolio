@@ -11,7 +11,7 @@ const FILE = process.env.MESSAGES_FILE || 'messages.jsonl'
 // Em dev o Vite faz proxy do /api, então CORS nem aparece. Isso aqui é para produção.
 const ORIGINS = (process.env.ORIGINS || 'http://localhost:5173').split(',')
 
-function validate(body) {
+export function validate(body) {
   const errors = []
 
   // JSON.parse aceita null e array, e os dois quebram body.name.
