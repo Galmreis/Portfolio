@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { site, nav, ui, languages, stack, projects, timeline, contacts } from './content.js'
 import { coverFor } from './ascii.js'
 import { useActiveSection, Headline, TypeOut, useParallax, useReveal, useScrollProgress, Scramble, Cursor } from './motion.jsx'
@@ -101,12 +101,80 @@ function Stack({ lang, t }) {
   )
 }
 
-function ProjectCover({ project, name }) {
-  if (project.image) {
-    return <img className="project-shot" src={project.image} alt="" loading="lazy" />
+function ProjectCover({ project, name, t }) {
+  const shots = Array.isArray(project.image)
+    ? project.image
+    : project.image
+      ? [project.image]
+      : []
+  const [index, setIndex] = useState(0)
+  const dialogRef = useRef(null)
+
+  if (!shots.length) {
+    return (
+      <pre className="project-cover" aria-hidden="true">{coverFor(name).join('\n')}</pre>
+    )
   }
+
+  const many = shots.length > 1
+  const step = (delta) => setIndex((i) => (i + delta + shots.length) % shots.length)
+  const open = () => dialogRef.current?.showModal()
+  const close = () => dialogRef.current?.close()
+  const alt = many ? `${name} (${index + 1}/${shots.length})` : name
+
+  function onDialogKey(event) {
+    if (!many) return
+    if (event.key === 'ArrowLeft') step(-1)
+    else if (event.key === 'ArrowRight') step(1)
+  }
+
   return (
-    <pre className="project-cover" aria-hidden="true">{coverFor(name).join('\n')}</pre>
+    <div className="project-gallery">
+      <button
+        type="button"
+        className="project-shot-btn"
+        onClick={open}
+        aria-label={`${name} — ${t.expand}`}
+      >
+        <img className="project-shot" src={shots[index]} alt={alt} loading="lazy" />
+      </button>
+
+      <div className="project-gallery-nav">
+        <button type="button" className="project-shot-hint" onClick={open}>
+          {t.expand}
+        </button>
+        {many && (
+          <span className="project-gallery-pager">
+            <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot">←</button>
+            <span>{index + 1}/{shots.length}</span>
+            <button type="button" onClick={() => step(1)} aria-label="Next screenshot">→</button>
+          </span>
+        )}
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        className="lightbox"
+        aria-label={name}
+        onKeyDown={onDialogKey}
+        onClick={(e) => { if (e.target === dialogRef.current) close() }}
+      >
+        <div className="lightbox-box">
+          <div className="lightbox-bar">
+            <span>~/{name}</span>
+            {many && (
+              <span className="project-gallery-pager">
+                <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot">←</button>
+                <span>{index + 1}/{shots.length}</span>
+                <button type="button" onClick={() => step(1)} aria-label="Next screenshot">→</button>
+              </span>
+            )}
+            <button type="button" onClick={close} aria-label={t.close}>[{t.close}]</button>
+          </div>
+          <img className="lightbox-img" src={shots[index]} alt={alt} />
+        </div>
+      </dialog>
+    </div>
   )
 }
 
@@ -125,7 +193,7 @@ function Projects({ lang, t }) {
               </div>
 
               <div className="project-body">
-                <ProjectCover project={project} name={p.name} />
+                <ProjectCover project={project} name={p.name} t={t} />
 
                 <div className="project-text">
                   <p>{p.summary}</p>

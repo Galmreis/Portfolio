@@ -620,7 +620,91 @@ main {
   width: 100%;
   overflow: hidden;
 }
-.project-shot { object-fit: cover; display: block; }
+.project-shot { object-fit: cover; display: block; transition: transform .25s var(--ease); }
+
+.project-shot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  overflow: hidden;
+  cursor: pointer;
+}
+.project-shot-btn .project-shot { border: 0; }
+.project-shot-btn:hover .project-shot { transform: scale(1.03); }
+.project-shot-btn:hover + .project-gallery-nav .project-shot-hint { color: var(--accent); }
+
+.project-gallery-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  border-top: 0;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+.project-gallery-nav button {
+  font-family: var(--mono);
+  font-size: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  padding: 0 0.2rem;
+  cursor: pointer;
+  transition: color .15s var(--ease);
+}
+.project-gallery-nav button:hover { color: var(--accent); }
+.project-shot-hint { padding: 0 !important; }
+.project-gallery-pager { display: inline-flex; align-items: center; gap: 0.2rem; }
+
+.lightbox {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  max-width: min(94vw, 76rem);
+  max-height: 92vh;
+  overflow: hidden;
+}
+.lightbox::backdrop {
+  background: rgba(5, 7, 11, 0.84);
+  backdrop-filter: blur(4px);
+}
+.lightbox-box { display: flex; flex-direction: column; }
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 0.45rem var(--s2);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.lightbox-bar button {
+  font-family: var(--mono);
+  font-size: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  padding: 0 0.25rem;
+  cursor: pointer;
+  transition: color .15s var(--ease);
+}
+.lightbox-bar button:hover { color: var(--accent); }
+.lightbox-img {
+  display: block;
+  max-width: min(94vw, 76rem);
+  max-height: calc(92vh - 2.6rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: var(--paper);
+}
 
 .project-cover {
   display: flex;
@@ -884,6 +968,9 @@ body.has-cursor,
 body.has-cursor * { cursor: none; }
 body.has-cursor input,
 body.has-cursor textarea { cursor: text; }
+body.has-cursor .lightbox,
+body.has-cursor .lightbox * { cursor: auto; }
+body.has-cursor .lightbox button { cursor: pointer; }
 
 .cursor-dot, .cursor-ring {
   position: fixed;

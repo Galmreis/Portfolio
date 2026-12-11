@@ -12,7 +12,9 @@ export const ui = {
     live: 'live',
     code: 'code',
     learned: 'learned',
-    formTitle: 'Or send me a message',
+    expand: 'click to expand',
+    close: 'close',
+    formTitle: 'Or send me a message!',
     name: 'Name',
     email: 'Email',
     message: 'Message',
@@ -37,7 +39,9 @@ export const ui = {
     live: 'ver online',
     code: 'código',
     learned: 'aprendi',
-    formTitle: 'Ou me manda uma mensagem',
+    expand: 'clique para ampliar',
+    close: 'fechar',
+    formTitle: 'Ou me manda uma mensagem!',
     name: 'Nome',
     email: 'E-mail',
     message: 'Mensagem',
@@ -89,31 +93,31 @@ export const stack = [
     pt: { group: 'Uso hoje' },
   },
   {
-    items: ['Node.js', 'Java', 'SQL', 'TypeScript', 'Python'],
+    items: ['Node.js', 'Java', 'SQL', 'TypeScript', 'Python', 'Ruby'],
     en: { group: 'Learning' },
     pt: { group: 'Aprendendo' },
   },
   {
-    items: ['Linux', 'VS Code', 'Figma','Premiere Pro', 'LLMs'],
+    items: ['Linux', 'VS Code', 'Figma','Premiere Pro', 'LLMs (Claude, Gemini, ChatGPT)'],
     en: { group: 'Tools' },
     pt: { group: 'Ferramentas' },
   },
 
 ]
 
-// link, imagem e repo. ainda vou tirar print dos projetos. alguns projetos estão ainda sendo desenvolvidos como a TyphoonWiki, então não vai ter muita coisa mesmo.
+// link, imagem e repo. ainda vou tirar print dos projetos. alguns projetos estão ainda sendo desenvolvidos como a TyphoonWiki ou a Deadlock Viewer, então não vai ter muita coisa mesmo.
 export const projects = [
   {
     year: '2026',
     tags: ['React', 'Vite', 'localStorage', 'CSS', 'JavaScript'],
     link: 'https://unimath-app.vercel.app/',
     repo: 'https://github.com/Galmreis/UnimathApp',
-    image: '',
+    image: '/projects/unimath.png',
     en: {
       name: 'UnimathApp',
       summary:
-        'Math trainer for the UFRGS entrance exam. Questions by topic, score ' +
-        'history and progress saved in the browser — no backend, so it works ' +
+        'Math trainer for the UFRGS/ENEM entrance exam. Questions by topic, score ' +
+        'history and progress saved in the browser. Works ' +
         'offline and costs nothing to host.',
       learned:
         'Keeping state consistent across sessions with localStorage, and ' +
@@ -123,38 +127,74 @@ export const projects = [
     pt: {
       name: 'UnimathApp',
       summary:
-        'Treinador de matemática para o vestibular da UFRGS. Questões por tópico, ' +
-        'histórico de acertos e progresso salvos no navegador — sem backend, então ' +
-        'funciona offline e não custa nada para hospedar.',
+        'Treinador de matemática para o vestibular da UFRGS/ENEM. Questões por ordenadas por tópico, ' +
+        'histórico de acertos e progresso salvos no navegador sem usar backend, então ' +
+        'funciona offline e não custa nada pra hospedar.',
       learned:
         'Manter o estado consistente entre sessões com localStorage, e estruturar ' +
-        'o banco de questões para que adicionar um tópico nunca signifique mexer ' +
-        'em componente.',
+        'o banco de questões e outros componentes dentro do React de uma forma que seja reutilizável.'
     },
   },
   {
     year: '2026',
-    tags: ['React', 'Node.js', 'CSS', 'JavaScript'],
-    link: '',
-    repo: 'https://github.com/Galmreis/TyphoonWiki',
-    image: '',
+    tags: ['React', 'TypeScript', 'Lovable', 'Tailwind CSS', 'Supabase'],
+    link: 'https://pitchfolio.lovable.app',
+    repo: 'https://github.com/Galmreis/pitchfolio-project',
+    image: '/projects/pitchfolio.png',
     en: {
-      name: 'TyphoonWiki',
+      name: 'PitchFolio',
       summary:
-        'Fighting game wiki with frame data and short guides for the games I ' +
-        'play, written for the Brazilian FGC.',
+        'Hackathon project (Startups & Lovable, UNIFAL-MG) that turns resumes, ' +
+        'LinkedIn text, or GitHub repos into a STAR-method web portfolio, a ' +
+        '5-slide executive pitch deck, and an AI interview simulator under one link.',
       learned:
-        'Modelling a lot of structured data so it stays editable by hand, and ' +
-        'writing the contact backend in plain Node with zero dependencies.',
+        'Enforcing fact-safe AI grounding with a local deterministic fallback, ' +
+        'keeping dossiers and decks in sync with PostgreSQL RLS, triggers, and ' +
+        'RPCs in Supabase, and shipping typed SSR routes with Vitest coverage.',
     },
     pt: {
-      name: 'TyphoonWiki',
+      name: 'PitchFolio',
       summary:
-        'Wiki de jogos de luta com frame data e guias curtos dos jogos que eu ' +
-        'jogo, escrita para a comunidade brasileira de fighting games.',
+        'Projeto de hackathon (Startups & Lovable, UNIFAL-MG) que transforma ' +
+        'currículos, texto do LinkedIn ou repositórios do GitHub em um dossiê ' +
+        'web no método STAR, pitch deck de 5 slides e simulador de entrevista em um só link.',
       learned:
-        'Modelar um volume grande de dados estruturados sem virar bagunça, e ' +
-        'escrever o backend do contato em Node puro, sem nenhuma dependência.',
+        'Garantir ancoragem factual na IA com fallback determinístico local, ' +
+        'manter dossiês e slides sincronizados com PostgreSQL RLS, triggers e ' +
+        'RPCs no Supabase, e entregar rotas SSR tipadas com testes em Vitest.',
+    },
+  },
+  {
+    year: '2026',
+    tags: ['React', 'Node.js', 'WebSockets', 'Electron', 'C#', 'Shell'],
+    link: '',
+    repo: 'https://github.com/Galmreis/Octopath-Helper',
+    image: [
+      '/projects/octopath-1.webp',
+      '/projects/octopath-2.webp',
+      '/projects/octopath-3.webp',
+    ],
+    en: {
+      name: 'Octopath Helper',
+      summary:
+        'Real-time telemetry companion and 100% completion tracker for Octopath ' +
+        'Traveler on PC. Streams live zone checklists and mid-combat weakness ' +
+        'reveals to a local desktop or mobile dashboard.',
+      learned:
+        'Streaming live state over WebSockets from read-only Win32 memory reads ' +
+        'and UE4 GVAS save files, then packaging the Node server and React UI ' +
+        'as a portable Electron app.',
+    },
+    pt: {
+      name: 'Octopath Helper',
+      summary:
+        'Acompanhante em tempo real e tracker de 100% das conquistas do jogo Octopath Traveler no ' +
+        'PC. Envia checklists da área atual e fraquezas de inimigos reveladas em combate ' +
+        'para um app local no desktop ou celular, sem moddar o jogo.',
+      learned:
+        'Transmitir estado ao vivo via WebSockets a partir de leitura de memória RAM ' +
+        'Win32 e saves GVAS da Unreal Engine 4, empacotando o servidor Node e a ' +
+        'interface React em um app portátil com Electron.',
     },
   },
 ]
@@ -215,6 +255,43 @@ export const timeline = [
       text:
         'Curso focado em aprender o ecossistema Java na web ' +
         'com projetos e tarefas usando Java 21, documentação em Swagger e consumo de API, com ferramentas modernas de controle de versão como Git.',
+    },
+  },
+  {
+    id: 'paodospobres',
+    en: {
+      period: '2024 — 2025',
+      title: 'Computer Maintenance Apprentice',
+      where: 'PROCERGS — Rio Grande do Sul State IT & Communications Center',
+      text:
+        'General technical support, preventive maintenance on company workstations, ' +
+        'Linux OS installation and disk partitioning, coordinating maintenance teams ' +
+        'for incoming requests, and hardware cleaning and diagnostics.',
+    },
+    pt: {
+      period: '2024 — 2025',
+      title: 'Jovem Aprendiz em Manutenção de Computadores',
+      where: 'PROCERGS - Centro de Tecnologia da Informação e Comunicação do Estado do Rio Grande do Sul',
+      text: 'Suporte técnico geral, manutenção preventiva de computadores da empresa, instalação de sistemas operacionais Linux e ajuste de partições, coordenação de times de manutenção pra demandas e limpeza geral/ diagnóstico de hardware dedicado da empresa.',
+    },
+  },
+  {
+    id: 'ios',
+    en: {
+      period: '2023 — 2024',
+      title: 'Full-Stack Web Development',
+      where: 'Instituto da Oportunidade Social (Instituto Percorre)',
+      text:
+        'Web development fundamentals course covering front-end with HTML, CSS, ' +
+        'and JavaScript integrated with a PHP and MySQL back-end. Coursework ' +
+        'focused on building practical solutions for social challenges in ' +
+        'underserved communities in Porto Alegre.',
+    },
+    pt: {
+      period: '2023 — 2024',
+      title: 'Desenvolvimento Web Full Stack',
+      where: 'Instituto da Oportunidade Social (Instituto Percorre)',
+      text: 'Curso de fundamentos de Desenvolvimento Web cobrindo Front-End com HTML, CSS e JavaScript, integrando junto ao backend com MySQL e PHP. Atividades e desenvolvimento de soluções pra problemas sociais dentro de áreas periféricas em Porto Alegre.',
     },
   },
 ]
