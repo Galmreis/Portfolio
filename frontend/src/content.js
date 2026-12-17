@@ -189,7 +189,7 @@ export const projects = [
       name: 'Octopath Helper',
       summary:
         'Acompanhante em tempo real e tracker de 100% das conquistas do jogo Octopath Traveler no ' +
-        'PC. Envia checklists da área atual e fraquezas de inimigos reveladas em combate ' +
+        'PC. Envia checklists da área atual e fraquezas de inimigos reveladas em combate além de evitar o softlock conhecido (dois inimigos que não voltam depois de um certo ponto do jogo) ' +
         'para um app local no desktop ou celular, sem moddar o jogo.',
       learned:
         'Transmitir estado ao vivo via WebSockets a partir de leitura de memória RAM ' +
